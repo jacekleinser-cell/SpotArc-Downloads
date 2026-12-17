@@ -7,24 +7,49 @@ source lives in a private repository — there is no code here.
 
 | Platform | File | Direct link |
 | --- | --- | --- |
-| Android | **APK** (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
-| iPhone / iPad | **IPA** (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
-| Windows | **Portable ZIP** (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.30-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.30-win64.zip) |
-| Windows | **Installer** | [`SpotArc-Setup-0.9.30-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.30-win64.exe) |
+| Android | **APK** 0.9.40 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
+| iPhone / iPad | **IPA** 0.9.40 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
+| Windows | **Portable ZIP** 0.9.31 (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.31-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.31-win64.zip) |
+| Windows | **Installer** 0.9.31 | [`SpotArc-Setup-0.9.31-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.31-win64.exe) |
 
 > GitHub's page shows the files under **Assets** on each release. If a release
 > page looks empty, click **Assets** to expand the list, or use the direct
 > links above.
 
+## What's new in 0.9.40 mobile / 0.9.31 Windows
+
+Movie downloads are faster and much lighter. Direct single-file links
+(Goojara, scene hosts, TV/movie pages) are fetched as parallel byte ranges —
+eight connections on the phone, sixteen on Windows — and each range streams
+straight into its place in the finished file:
+
+* On a host that throttles every connection to 2 MB/s, a 120 MB movie now
+  arrives at about 12.6 MB/s (10 seconds) on the phone instead of 2 MB/s
+  (a full minute).
+* Peak memory for that download falls from 165 MiB to 18 MiB, so big movies no
+  longer risk running the phone out of memory.
+* Progress is reported four times a second by the downloader and always
+  finishes at 100%; **Cancel** stops on the next 256 KiB instead of waiting for
+  a whole range.
+* The file is written to disk once; hosts that do not support byte ranges now
+  download in one clean stream instead of failing.
+
+Android builds from 0.9.39 onward share one fixed signing key, so a new APK
+installs straight over the old one and keeps your Library and settings.
+
 ## Versioned releases
 
 | Release | What it is |
 | --- | --- |
-| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA |
-| [mobile-v0.9.37](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.37) | SpotArc Browser, the SpotArc player (this build) |
+| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.40) |
+| [mobile-v0.9.40](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.40) | Faster, leaner movie downloads |
+| [mobile-v0.9.39](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.39) | Fixed Android signing key, Download page fallback |
+| [mobile-v0.9.38](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.38) | SpotArc Browser: Download page fallback |
+| [mobile-v0.9.37](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.37) | SpotArc Browser with the media bar |
 | [mobile-v0.9.36](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.36) | Custom Library player |
 | [mobile-v0.9.35](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.35) | Phone UI, Library downloads, Goojara |
-| [windows-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/windows-latest) | Newest Windows ZIP + installer |
+| [windows-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/windows-latest) | Newest Windows ZIP + installer (currently 0.9.31) |
+| [v0.9.31](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/v0.9.31) | Windows: faster, leaner movie downloads |
 | [v0.9.30](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/v0.9.30) | Windows 0.9.30 |
 
 All releases: <https://github.com/jacekleinser-cell/SpotArc-Downloads/releases>
@@ -32,8 +57,9 @@ All releases: <https://github.com/jacekleinser-cell/SpotArc-Downloads/releases>
 ## Install notes
 
 * **Android** — enable "Install unknown apps" for your browser or file manager,
-  then open the APK. It is debug-signed, so uninstall the previous SpotArc
-  before installing a new build (the signing key changes between CI builds).
+  then open the APK. From 0.9.39 onward every build uses the same signing key,
+  so updates install straight over the old app and keep your Library. Only a
+  phone still on 0.9.38 or earlier needs one uninstall first.
 * **iPhone / iPad** — the IPA is unsigned. Sign it with eSign, AltStore or
   Sideloadly using your own Apple ID before installing.
 * **Windows** — the portable ZIP needs no install; the setup EXE is a normal
