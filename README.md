@@ -7,8 +7,8 @@ source lives in a private repository — there is no code here.
 
 | Platform | File | Direct link |
 | --- | --- | --- |
-| Android | **APK** 0.9.40 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
-| iPhone / iPad | **IPA** 0.9.40 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
+| Android | **APK** 0.9.41 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
+| iPhone / iPad | **IPA** 0.9.41 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
 | Windows | **Portable ZIP** 0.9.31 (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.31-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.31-win64.zip) |
 | Windows | **Installer** 0.9.31 | [`SpotArc-Setup-0.9.31-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.31-win64.exe) |
 
@@ -16,7 +16,7 @@ source lives in a private repository — there is no code here.
 > page looks empty, click **Assets** to expand the list, or use the direct
 > links above.
 
-## What's new in 0.9.40 mobile / 0.9.31 Windows
+## What's new in 0.9.41 mobile / 0.9.31 Windows
 
 Movie downloads are faster and much lighter. Direct single-file links
 (Goojara, scene hosts, TV/movie pages) are fetched as parallel byte ranges —
@@ -34,14 +34,18 @@ straight into its place in the finished file:
 * The file is written to disk once; hosts that do not support byte ranges now
   download in one clean stream instead of failing.
 
-Android builds from 0.9.39 onward share one fixed signing key, so a new APK
-installs straight over the old one and keeps your Library and settings.
+Android 0.9.41 fixes app updates: the build now re-signs the APK with one
+long-lived key and fails if the signer does not match, so every build from
+0.9.41 onward installs straight over the last one and keeps your Library and
+settings. Because 0.9.39 and 0.9.40 accidentally shipped with one-off keys,
+uninstall the app once before installing 0.9.41 if you have 0.9.40 or older.
 
 ## Versioned releases
 
 | Release | What it is |
 | --- | --- |
-| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.40) |
+| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.41) |
+| [mobile-v0.9.41](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.41) | Stable Android signing key, faster movie downloads |
 | [mobile-v0.9.40](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.40) | Faster, leaner movie downloads |
 | [mobile-v0.9.39](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.39) | Fixed Android signing key, Download page fallback |
 | [mobile-v0.9.38](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.38) | SpotArc Browser: Download page fallback |
@@ -57,9 +61,9 @@ All releases: <https://github.com/jacekleinser-cell/SpotArc-Downloads/releases>
 ## Install notes
 
 * **Android** — enable "Install unknown apps" for your browser or file manager,
-  then open the APK. From 0.9.39 onward every build uses the same signing key,
-  so updates install straight over the old app and keep your Library. Only a
-  phone still on 0.9.38 or earlier needs one uninstall first.
+  then open the APK. From 0.9.41 onward every build uses the same signing key,
+  so updates install straight over the old app and keep your Library. A phone
+  still on 0.9.40 or earlier needs one uninstall first.
 * **iPhone / iPad** — the IPA is unsigned. Sign it with eSign, AltStore or
   Sideloadly using your own Apple ID before installing.
 * **Windows** — the portable ZIP needs no install; the setup EXE is a normal
