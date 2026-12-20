@@ -7,14 +7,26 @@ source lives in a private repository — there is no code here.
 
 | Platform | File | Direct link |
 | --- | --- | --- |
-| Android | **APK** 0.9.43 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
-| iPhone / iPad | **IPA** 0.9.43 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
+| Android | **APK** 0.10.1 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
+| iPhone / iPad | **IPA** 0.10.1 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
 | Windows | **Portable ZIP** 0.9.31 (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.31-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.31-win64.zip) |
 | Windows | **Installer** 0.9.31 | [`SpotArc-Setup-0.9.31-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.31-win64.exe) |
 
 > GitHub's page shows the files under **Assets** on each release. If a release
 > page looks empty, click **Assets** to expand the list, or use the direct
 > links above.
+
+## What's new in 0.10.1 mobile
+
+* **Fixed:** download totals ("of 1.2 GB") are now the real, locked size and never change; downloads stuck at 100% after closing the app are marked Interrupted; iPhone's "Event loop stopped before Future completed." crash is fixed.
+* **Maniac speed:** 16 parallel byte ranges on phones (24 on desktop), 512 KiB reads, `.part` files appear in the Library only when complete.
+* **Own browser:** floating SpotArc bar with its own Google search box; Download opens a quality sheet with every available quality, a big **Best Quality** button, and a **Download subtitles (CC)** toggle. One movie per page instead of a pile of segment links.
+* **Library:** folders, favorites (star in the search bar or on cards), Select mode with Select all / Move / Share / Delete, and import your own videos/audio from the device.
+* **Player:** CC captions, picture-in-picture, polished controls.
+* **Notifications and updates:** Android notifications for finished downloads, imports and new versions; Settings shows an update card, "Made by Jace" and the version.
+* **Android Share target:** share a link from Chrome/Google to SpotArc to open it in the SpotArc browser; share videos/audio to save them to your Library.
+* **New logo:** green orbit arc around a play triangle, with smooth splash/header animations.
+* **0.10.1 fix:** the Android document picker no longer crashes on return, picked files copy in the background, and plain web pages are no longer offered as downloadable videos.
 
 ## What's new in 0.9.43 mobile
 
@@ -61,7 +73,9 @@ uninstall the app once before installing 0.9.41 if you have 0.9.40 or older.
 
 | Release | What it is |
 | --- | --- |
-| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.43) |
+| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.10.1) |
+| [mobile-v0.10.1](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.10.1) | Own browser + quality picker, locked totals, folders/favorites/import, CC, PiP, notifications, share target, new logo |
+| [mobile-v0.10.0](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.10.0) | First 0.10.0 build (superseded by 0.10.1) |
 | [mobile-v0.9.43](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.43) | Browser in the bottom bar, Google-first, no stock Android title bar |
 | [mobile-v0.9.42](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.42) | Browser in the bottom bar, Google search |
 | [mobile-v0.9.41](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.41) | Stable Android signing key, faster movie downloads |
