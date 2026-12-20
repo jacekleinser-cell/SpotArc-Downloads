@@ -7,14 +7,31 @@ source lives in a private repository — there is no code here.
 
 | Platform | File | Direct link |
 | --- | --- | --- |
-| Android | **APK** 0.9.41 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
-| iPhone / iPad | **IPA** 0.9.41 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
+| Android | **APK** 0.9.43 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
+| iPhone / iPad | **IPA** 0.9.43 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
 | Windows | **Portable ZIP** 0.9.31 (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.31-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.31-win64.zip) |
 | Windows | **Installer** 0.9.31 | [`SpotArc-Setup-0.9.31-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.31-win64.exe) |
 
 > GitHub's page shows the files under **Assets** on each release. If a release
 > page looks empty, click **Assets** to expand the list, or use the direct
 > links above.
+
+## What's new in 0.9.43 mobile
+
+* **Browser lives in the bottom bar.** Songs, Movies, **Browser**, Library,
+  Downloads. The globe button at the top is gone, and More no longer has
+  "Open browser".
+* **Google-first browser.** Tapping Browser and pressing Open (or Enter)
+  with an empty box goes straight to google.com; searches use Google, and the
+  Google quick-start chip sits first. Any site or video page still gets the
+  SpotArc bar with Download buttons for the media it finds.
+* **Stock Android title bar removed.** The teal "SpotArc" ActionBar and its
+  "About" overflow are gone (Material 3 NoActionBar theme); the status bar and
+  splash screen blend into the app's `#080b11` background. The redundant
+  "About" group is also gone from Settings.
+* **Updates install in place.** 0.9.42 and 0.9.43 keep the same signing key as
+  0.9.41, so they install straight over the previous version and keep your
+  Library and settings.
 
 ## What's new in 0.9.41 mobile / 0.9.31 Windows
 
@@ -44,7 +61,9 @@ uninstall the app once before installing 0.9.41 if you have 0.9.40 or older.
 
 | Release | What it is |
 | --- | --- |
-| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.41) |
+| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.9.43) |
+| [mobile-v0.9.43](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.43) | Browser in the bottom bar, Google-first, no stock Android title bar |
+| [mobile-v0.9.42](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.42) | Browser in the bottom bar, Google search |
 | [mobile-v0.9.41](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.41) | Stable Android signing key, faster movie downloads |
 | [mobile-v0.9.40](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.40) | Faster, leaner movie downloads |
 | [mobile-v0.9.39](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.39) | Fixed Android signing key, Download page fallback |
