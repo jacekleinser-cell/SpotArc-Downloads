@@ -7,14 +7,20 @@ source lives in a private repository — there is no code here.
 
 | Platform | File | Direct link |
 | --- | --- | --- |
-| Android | **APK** 0.10.1 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
-| iPhone / iPad | **IPA** 0.10.1 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
+| Android | **APK** 0.10.2 (debug-signed, sideload it) | [`SpotArc-latest.apk`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest.apk) |
+| iPhone / iPad | **IPA** 0.10.2 (unsigned — sign with eSign, AltStore or Sideloadly) | [`SpotArc-latest-unsigned.ipa`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/mobile-latest/SpotArc-latest-unsigned.ipa) |
 | Windows | **Portable ZIP** 0.9.31 (unzip and run `SpotArc\SpotArc.exe`) | [`SpotArc-0.9.31-win64.zip`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-0.9.31-win64.zip) |
 | Windows | **Installer** 0.9.31 | [`SpotArc-Setup-0.9.31-win64.exe`](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/download/windows-latest/SpotArc-Setup-0.9.31-win64.exe) |
 
 > GitHub's page shows the files under **Assets** on each release. If a release
 > page looks empty, click **Assets** to expand the list, or use the direct
 > links above.
+
+## What's new in 0.10.2 mobile
+
+* **Probe fix:** plain web pages (like https://example.com/) are no longer offered as "Original quality" video when yt-dlp cannot read the page. Direct video/audio links (including extension-less octet-stream files) still work, and pages with an embedded video now report the real media size.
+* **Everything from 0.10.1:** own browser with Google search and quality sheet (Best Quality + CC subtitles toggle), locked download totals, 16-way maniac-speed direct downloads, folders / favorites / select / import, CC captions, picture-in-picture, notifications and update banner, Android Share target, new SpotArc orbit logo, "Made by Jace" in Settings.
+* **0.10.1 fixes:** document picker no longer crashes on return; files copy in the background into Library/Imported; iPhone's "Event loop stopped before Future completed." crash is fixed.
 
 ## What's new in 0.10.1 mobile
 
@@ -73,7 +79,8 @@ uninstall the app once before installing 0.9.41 if you have 0.9.40 or older.
 
 | Release | What it is |
 | --- | --- |
-| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.10.1) |
+| [mobile-latest](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-latest) | Newest Android APK + iOS IPA (currently 0.10.2) |
+| [mobile-v0.10.2](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.10.2) | Probe fix: plain web pages rejected; embedded video pages report real media size (includes all 0.10.1 fixes) |
 | [mobile-v0.10.1](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.10.1) | Own browser + quality picker, locked totals, folders/favorites/import, CC, PiP, notifications, share target, new logo |
 | [mobile-v0.10.0](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.10.0) | First 0.10.0 build (superseded by 0.10.1) |
 | [mobile-v0.9.43](https://github.com/jacekleinser-cell/SpotArc-Downloads/releases/tag/mobile-v0.9.43) | Browser in the bottom bar, Google-first, no stock Android title bar |
